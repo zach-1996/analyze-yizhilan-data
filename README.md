@@ -4,15 +4,10 @@
 
 ## 版本
 
-当前版本：**1.0.0**（2026-09-13）。这是仓库首次显式记录版本号，版本信息同时保存在 `SKILL.md` 的 `metadata.version`。
+当前版本为 **1.1.0**（2026-12-02），与 `SKILL.md` 中的版本一致。
 
-本次更新：
-
-- 仅在涉及对比时展示对比期、相对变化率或百分点变化；单值查询不为补齐展示列而增加对比查询。
-- 简单查询先给结果，再附周期和必要口径；复杂分析先给结论，再给证据、适用的行动建议和一次完整口径说明。
-- 同步相关参考文档与输出模板，消除回答顺序冲突及口径重复。
-
-本次未调整 MCP 绑定、地域归属、指标定义、日期比较方式、分页规则及辅助脚本。
+- 新增[首次获取 MCP 配置](references/first-time-setup.md)说明，指明营销分析后台的「数据MCP」入口。
+- 当前会话缺少 MCP 连接或核心工具时，技能会提示用户在哪里获取配置。
 
 ## 功能
 
@@ -26,7 +21,7 @@
 
 将本仓库下载后，把包含 `SKILL.md` 的整个目录命名为 `analyze-yizhilan-data`，放到本机的 `$CODEX_HOME/skills/` 下。未设置 `CODEX_HOME` 时，使用用户目录下的 `.codex/skills/`。
 
-重新打开 Codex 会话以加载技能。使用前需要已连接且有访问权限的一枝兰或九枝兰 MCP；本仓库不提供数据源账号、连接地址或访问凭据。首次分析时按技能提示确认数据源。
+重新打开 Codex 会话以加载技能。首次使用时，请先从营销分析后台[获取 MCP 配置](references/first-time-setup.md)。连接后，按技能提示确认数据源。
 
 ## 使用示例
 
@@ -53,6 +48,7 @@ SKILL.md
 agents/openai.yaml
 references/analysis-and-reporting.md
 references/business-semantics.md
+references/first-time-setup.md
 references/tool-routing.md
 scripts/compare_dates.py
 scripts/mcp_binding.py

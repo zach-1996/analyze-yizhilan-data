@@ -1,8 +1,8 @@
 ---
 name: analyze-yizhilan-data
-description: 通过已连接的一枝兰或九枝兰数据分析 MCP，查询并分析广告投放、招生转化、学校与渠道表现、素材、异常、定制报表、看板和收藏数据。用户提到“一枝兰”“九枝兰”，或明确调用 $analyze-yizhilan-data 时使用；招生人数、招生点数、报名量、信息、线索等近义业务词需要严格按语义映射，不能混淆。不要为不涉及一枝兰或九枝兰的普通数据分析自动触发。
+description: 引导首次获取 MCP 配置，并通过确认的一枝兰或九枝兰数据分析 MCP，查询并分析广告投放、招生转化、学校与渠道表现、素材、异常、定制报表、看板和收藏数据。用户提到“一枝兰”“九枝兰”，或明确调用 $analyze-yizhilan-data 时使用；招生人数、招生点数、报名量、信息、线索等近义业务词需要严格按语义映射，不能混淆。不要为不涉及一枝兰或九枝兰的普通数据分析自动触发。
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # 一枝兰数据分析
@@ -25,19 +25,19 @@ metadata:
 
 ### 1. 确认 MCP 绑定
 
-首次运行或绑定失效时：
+用户询问首次配置或去哪里获取 MCP 配置时，参考[获取 MCP 配置](references/first-time-setup.md)，说明营销分析后台的入口和复制方法。用户要求验证当前 Codex 连接或进行分析时，执行下面的绑定检查。连接验证只需发现工具和检查绑定。
 
-1. 查看当前会话暴露的 MCP 工具，按以下核心叶子名称识别候选，而不是假设服务器名称：
+1. 查看当前会话暴露的 MCP 工具，按同一服务器和命名空间下的核心工具名称识别候选。服务器名称可以由用户自定义。
    - unify_table_master
    - company_metric_list
    - unify_spec_report_list
    - unify_spec_report_run
    - ai_insight_overview
    - material_dashboard
-2. 若当前会话没有加载到候选 MCP，告知用户重启或重新打开会话以加载 MCP；不要直接访问其 URL。
-3. 找到候选后，向用户展示可见的 MCP 显示名、工具命名空间和域名（若宿主提供），只问一次：“是否将此 MCP 作为一枝兰数据分析的数据源？”
-4. 只有用户明确同意后，才用 scripts/mcp_binding.py confirm 写入本地绑定。
-5. 后续先用 scripts/mcp_binding.py check 验证服务器名、命名空间和核心工具指纹。任何一项变化或核心工具缺失，都要重新展示候选并确认。
+2. 若当前会话未发现候选或核心工具不全，说明缺少的连接或工具，并按需提供[获取 MCP 配置](references/first-time-setup.md)的入口。已配置连接时，可在新会话中复查。请用户只提供脱敏后的错误信息。不要直接访问 MCP URL。
+3. 对完整候选运行 `scripts/mcp_binding.py check`，验证服务器名、命名空间和核心工具指纹。以输出的 `status` 为准。若已有候选返回 `bound`，使用该候选继续用户请求。
+4. 首次绑定或有效候选发生变化时，展示 MCP 显示名、工具命名空间和域名（仅在宿主提供时展示域名）。若有多个候选，请用户选定并确认一个。仅有一个候选时，询问“是否将此 MCP 作为一枝兰数据分析的数据源？”。已有针对该候选的明确同意时直接复用。
+5. 用户明确同意后，用 `scripts/mcp_binding.py confirm` 写入本地绑定，并检查写入结果。确认成功后可继续用户原先提出的分析请求。
 
 绑定文件位于用户本机的 Codex 状态目录，不属于共享技能。它只保存服务器名、工具命名空间、核心工具指纹和确认时间，不保存 URL、令牌、请求头或业务数据。
 
@@ -95,6 +95,7 @@ metadata:
 
 ## 资源
 
+- [references/first-time-setup.md](references/first-time-setup.md) 说明从营销分析后台获取 MCP 配置的方法。
 - references/tool-routing.md：MCP 工具选择、目录预检、分页、缓存与降级。
 - references/business-semantics.md：业务词映射、日期、对比、聚合、报表行语义和单位。
 - references/analysis-and-reporting.md：分析深度、归因、异常、漏斗、输出模板与交付检查。
